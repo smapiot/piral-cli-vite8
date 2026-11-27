@@ -82,6 +82,7 @@ const handler: PiletBuildHandler = {
           input,
           output: {
             ...config.build.rollupOptions.output,
+            paths: Object.fromEntries(options.importmap.map((dep) => [dep.name, dep.requireId || dep.id])),
             ...(config.build.minify
               ? {
                   minify: {
