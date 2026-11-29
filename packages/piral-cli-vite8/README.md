@@ -95,6 +95,12 @@ export default defineConfig({
 
 The configuration works with all formats that Vite supports.
 
+### Custom CLI Options
+
+By using the `--extra` flags forwarded to the bundler you can customize the behavior:
+
+- `useEsmExternal` can be used to treat externals with the `esmExternalRequirePlugin`
+
 ## License
 
 Piral is released using the MIT license. For more information see the [license file](./LICENSE).

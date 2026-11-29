@@ -1,3 +1,4 @@
+import { esmExternalRequirePlugin } from 'vite';
 import type { PiletBuildHandler } from 'piral-cli';
 
 import pilet from '../plugins/pilet.js';
@@ -30,6 +31,7 @@ function checkSupported(schema: string): asserts schema is 'v2' | 'v3' {
 
 const handler: PiletBuildHandler = {
   create(options) {
+    const { extra = {} } = options as any;
     const schema = options.version;
     const piletName = getPackageName();
     const requireRef = getRequireRef();
@@ -102,11 +104,15 @@ const handler: PiletBuildHandler = {
             },
             entryFileNames: '[name].js',
           },
-          external,
+          external: extra.useEsmExternal ? undefined : external,
         },
       },
       plugins: [
         ...config.plugins,
+        // externals are declared here instead of in `rollupOptions.external`: Rolldown otherwise
+        // keeps `require()` calls to them (e.g., `require('react')` in react/jsx-runtime), which
+        // throw at runtime since SystemJS does not provide `require`
+        ...(extra.useEsmExternal ? [esmExternalRequirePlugin({ external })] : []),
         pilet({
           id,
           schema,
