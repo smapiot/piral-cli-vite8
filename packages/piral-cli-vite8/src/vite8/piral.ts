@@ -71,6 +71,7 @@ function getConfigFile(root: string) {
 
 const handler: PiralBuildHandler = {
   create(options) {
+    const { extra = {} } = (options as any);
     const rootDir = dirname(options.entryFiles);
     const newPlugins: Array<Plugin> = [];
     const config = createCommonConfig(rootDir, options.outDir, options.emulator, options.sourceMaps, options.minify, {

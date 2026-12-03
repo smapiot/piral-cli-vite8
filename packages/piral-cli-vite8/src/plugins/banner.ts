@@ -3,17 +3,6 @@ import type { SharedDependency } from 'piral-cli';
 
 import type { PiletPluginOptions } from './types.js';
 
-export function modifyImports(ms: MagicString, dependencies: Array<SharedDependency>) {
-  ms.replace(/\[.*?\]/, (s) => {
-    dependencies.forEach((dep) => {
-      const depRef = (dep as any).requireId || dep.id;
-      s = s.replace(`'${dep.name}'`, `'${depRef}'`);
-    });
-
-    return s;
-  });
-}
-
 export function prependBanner(
   ms: MagicString,
   requireRef: string,

@@ -2,7 +2,7 @@ import MagicString from 'magic-string';
 import { decode, encode } from '@jridgewell/sourcemap-codec';
 import type { Plugin } from 'vite';
 
-import { insertStylesheet, modifyImports, prependBanner } from './banner.js';
+import { insertStylesheet, prependBanner } from './banner.js';
 import type { PiletPluginOptions } from './types.js';
 
 export { PiletPluginOptions };
@@ -40,7 +40,6 @@ export default function pilet({ id, debug, piletName, importmap, requireRef, sch
     },
     renderChunk(content, asset) {
       const ms = new MagicString(content);
-      modifyImports(ms, importmap);
 
       if (asset.isEntry && asset.name === id && cssFiles.length) {
         insertStylesheet(ms, piletName, debug, schema);
