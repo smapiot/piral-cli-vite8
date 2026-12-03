@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (tbd)
+## 1.0.1 (December 3, 2026)
 
 - Improved minification of pilets with whitespace removal (#3) @ryantrappy
 - Fixed asynchronous imports of distributed dependencies
